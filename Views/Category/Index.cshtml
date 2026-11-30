@@ -1,0 +1,88 @@
+
+@model IEnumerable<CategoryViewModel>
+
+@{
+    ViewData["Title"] = "My Categories";
+}
+
+<h2 class="mb-4">My Categories</h2>
+
+<div class="card p-4 mb-4">
+    <h5>Create New Category</h5>
+
+    <form asp-action="Create" method="post">
+
+        <div class="mb-3">
+            <label class="form-label">Category Name</label>
+            <input name="CategoryName"
+                   class="form-control"
+                   placeholder="Enter category name"
+                   required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="Description"
+                      class="form-control"
+                      rows="3"
+                      placeholder="Enter description"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Add Category
+        </button>
+    </form>
+</div>
+
+<div class="card p-4">
+    <h5 class="mb-3">Your Categories</h5>
+
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Category Name</th>
+                    <th>Description</th>
+                    <th>Documents</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.Any())
+                {
+                    foreach (var category in Model)
+                    {
+                        <tr>
+                            <td>@category.CategoryName</td>
+                            <td>@category.Description</td>
+                            <td>@category.DocumentCount</td>
+                            <td>@category.CreatedAt.ToString("dd-MM-yyyy")</td>
+                            <td>
+                                <form asp-action="Delete"
+                                      asp-route-id="@category.CategoryId"
+                                      method="post"
+                                      onsubmit="return confirm('Delete this category?')">
+
+                                    <button type="submit"
+                                            class="btn btn-sm btn-danger">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center">
+                            No categories created yet.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

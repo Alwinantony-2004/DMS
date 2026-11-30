@@ -1,0 +1,23 @@
+# Build files
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Development configuration
+appsettings.Development.json
+
+# IDE files
+.vscode/
+
+# Database files
+*.db
+*.mdf
+*.ldf
+
+# OS files
+.DS_Store
+Thumbs.db
